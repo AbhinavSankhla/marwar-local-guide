@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light theme (default). Dark tokens apply when the OS prefers dark mode. */
+:root {
+  color-scheme: light;
+
+  /* --- Agora light token set --- */
+
+  /* Backgrounds */
+  --background:       220 20% 98%;
+  --surface:          220 18% 96%;
+  --surface-elevated: 220 16% 94%;
+
+  /* Semantic surface aliases */
+  --card:             0 0% 100%;
+  --card-foreground:  220 25% 12%;
+  --popover:          0 0% 100%;
+  --popover-foreground: 220 25% 12%;
+  --muted:            220 14% 94%;
+
+  /* Borders / inputs */
+  --border:           220 13% 88%;
+  --input:            220 13% 88%;
+
+  /* Foreground */
+  --foreground:       220 25% 12%;
+  --muted-foreground: 220 10% 42%;
+
+  /* Brand — Agora cyan */
+  --primary:            194 100% 42%;
+  --primary-foreground: 220 25% 12%;
+
+  /* Secondary — quiet surface-level control */
+  --secondary:            220 14% 94%;
+  --secondary-foreground: 220 25% 12%;
+
+  /* Accent — same hue as primary */
+  --accent:            194 100% 42%;
+  --accent-foreground: 220 25% 12%;
+
+  /* Destructive — end call, error states only */
+  --destructive:            0 72% 52%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Focus ring */
+  --ring: 194 100% 42%;
+
+  /* Radius base (8px) */
+  --radius: 0.5rem;
+
+  /* Charts */
+  --chart-1: 194 100% 42%;
+  --chart-2: 220 10% 45%;
+  --chart-3: 220 10% 35%;
+  --chart-4: 0 72% 52%;
+  --chart-5: 150 50% 40%;
+
+  /* Sidebar */
+  --sidebar-background:         0 0% 100%;
+  --sidebar-foreground:         220 25% 12%;
+  --sidebar-primary:            194 100% 42%;
+  --sidebar-primary-foreground: 220 25% 12%;
+  --sidebar-accent:             220 14% 94%;
+  --sidebar-accent-foreground:  220 25% 12%;
+  --sidebar-border:             220 13% 88%;
+  --sidebar-ring:               194 100% 42%;
+
+  /*
+   * AgentVisualizer: same order as dark — cool/primary at bar bottom, soft mid, purple at top.
+   * Light: blue ≈ cyan role; dark: overridden below (cyan → soft → purple).
+   */
+  --viz-stop-1: 225 92% 50%;
+  --viz-stop-2: 220 14% 78%;
+  --viz-stop-3: 285 58% 48%;
+
+  /* Font */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    /* --- Jodhpur Blue City & Sun City dark token set --- */
+
+    --background:       216 38% 6%;
+    --surface:          216 32% 10%;
+    --surface-elevated: 215 28% 14%;
+
+    --card:             216 30% 10%;
+    --card-foreground:  210 25% 96%;
+    --popover:          215 28% 13%;
+    --popover-foreground: 210 25% 96%;
+    --muted:            216 28% 11%;
+
+    --border:           214 32% 19%;
+    --input:            214 32% 20%;
+
+    --foreground:       210 25% 96%;
+    --muted-foreground: 214 16% 60%;
+
+    /* Jodhpur Blue City azure */
+    --primary:            204 95% 56%;
+    --primary-foreground: 216 38% 6%;
+
+    --secondary:            215 28% 14%;
+    --secondary-foreground: 210 25% 96%;
+
+    /* Warm Marwari sandstone gold accent */
+    --accent:            38 92% 60%;
+    --accent-foreground: 216 38% 6%;
+
+    --destructive:            0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --ring: 204 95% 56%;
+
+    --chart-1: 204 95% 56%;
+    --chart-2: 38 92% 60%;
+    --chart-3: 214 20% 45%;
+    --chart-4: 0 72% 58%;
+    --chart-5: 155 60% 45%;
+
+    --sidebar-background:         216 30% 10%;
+    --sidebar-foreground:         210 25% 96%;
+    --sidebar-primary:            204 95% 56%;
+    --sidebar-primary-foreground: 216 38% 6%;
+    --sidebar-accent:             215 28% 14%;
+    --sidebar-accent-foreground:  210 25% 96%;
+    --sidebar-border:             214 32% 19%;
+    --sidebar-ring:               204 95% 56%;
+
+    /* Agent visualizer ramp: Jodhpur Blue -> Sky -> Sandstone Gold */
+    --viz-stop-1: 204 95% 58%;
+    --viz-stop-2: 196 85% 74%;
+    --viz-stop-3: 38 92% 62%;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+}
+
+/* Subtle Jodhpur Blue City + Sun City ambient backdrop */
+.jodhpur-bg {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(30, 144, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 85% 15%, rgba(245, 185, 66, 0.08), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 15% 85%, rgba(28, 110, 210, 0.09), transparent 70%);
+}
+
+/* --- Entry animations --- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-d1 { animation-delay: 60ms; }
+.animate-fade-up-d2 { animation-delay: 120ms; }
+.animate-fade-up-d3 { animation-delay: 180ms; }
+
+/* --- MicButtonWithVisualizer: force a true circle ---
+   The parent flex can stretch the <button> unevenly. */
+.conversation-mic-host {
+  flex-shrink: 0;
+}
+.conversation-mic-host > button {
+  aspect-ratio: 1 / 1;
+  width: 3rem;
+  height: 3rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  max-width: 3rem;
+  max-height: 3rem;
+  border-radius: 9999px;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: visible; /* Web Audio bar visualizer in bottom band; avoid clipping */
+}
+@media (min-width: 640px) {
+  .conversation-mic-host > button {
+    width: 3.5rem;
+    height: 3.5rem;
+    min-width: 3.5rem;
+    min-height: 3.5rem;
+    max-width: 3.5rem;
+    max-height: 3.5rem;
+  }
+}
+
+/* Thinking-level step slider (native range, 4 stops). */
+.step-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.step-slider:disabled { cursor: not-allowed; opacity: 0.5; }
+.step-slider:focus-visible { outline: none; box-shadow: 0 0 0 2px #101010, 0 0 0 4px hsl(var(--ring)); }
+.step-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, hsl(var(--primary)) var(--slider-fill, 0%), #444 var(--slider-fill, 0%));
+}
+.step-slider::-moz-range-track { height: 6px; border-radius: 9999px; background: #444; }
+.step-slider::-moz-range-progress { height: 6px; border-radius: 9999px; background: hsl(var(--primary)); }
+.step-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.25rem;
+  width: 1.25rem;
+  margin-top: -7px;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--primary));
+  background: #101010;
+}
+.step-slider::-moz-range-thumb {
+  height: 1.25rem;
+  width: 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--primary));
+  background: #101010;
+}
